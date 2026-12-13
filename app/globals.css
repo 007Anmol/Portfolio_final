@@ -222,6 +222,15 @@ button { font: inherit; }
 .availability { display: inline-flex; gap: 9px; align-items: center; }
 .availability::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #a1e5cb; }
 
+.case-metrics { display: grid; gap: 16px; }
+.metric { display: flex; gap: 12px; align-items: center; }
+.metric + .metric { border-top: 1px solid var(--line); padding-top: 16px; }
+.metric dt { font-size: .92rem; line-height: 1.3; color: var(--silver); }
+.metric dd { order: -1; color: rgb(var(--case-ink)); font: 700 clamp(2.3rem, 5vw, 4rem)/.95 var(--f-display), "Arial Narrow", sans-serif; }
+.score-display { display: grid; font-variant-numeric: tabular-nums; text-shadow: 0 0 19px rgb(var(--case-tone) / .42); }
+.score-display > span { grid-area: 1 / 1; }
+.score-width { visibility: hidden; }
+
 .section { padding-block: clamp(55px, 7.2vw, 108px); }
 .section-band {
   background: var(--surface);

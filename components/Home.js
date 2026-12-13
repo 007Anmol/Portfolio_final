@@ -1,6 +1,7 @@
 import CardSpotlight from "./CardSpotlight";
 import MagneticLink from "./MagneticLink";
 import ProjectVideo from "./ProjectVideo";
+import ScoreValue from "./ScoreValue";
 import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
 import Timeline from "./Timeline";
@@ -10,6 +11,10 @@ import {
 } from "./data";
 
 const github = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : null;
+
+const inquirySubject = "Project inquiry";
+const inquiryBody = "Hi Anmol,\n\nWhat I want to build:\n\nWhere I could use help:\n\nMy rough timeline:\n";
+const inquiryLink = `mailto:${EMAIL}?subject=${encodeURIComponent(inquirySubject)}&body=${encodeURIComponent(inquiryBody)}`;
 
 const navigation = [
   ["Work", "#work"],
@@ -32,13 +37,13 @@ function ExternalLink({ href, children }) {
 }
 
 function CaseStudy({ study }) {
-  const { title, context, problem, contribution, result, tags, metrics, repository, testimonial, previewKey } = study;
+  const { title, context, problem, contribution, result, tags, metrics, repository, testimonial, previewKey, accent } = study;
   const video = getProjectPreview(previewKey);
   const source = repository && github ? `${github}/${repository}` : null;
   const hasRecommendation = testimonial && recommendations.some(({ name }) => name === testimonial.name);
 
   return (
-    <article className="case-study">
+    <article className="case-study" data-accent={accent}>
       <div className="case-study-main">
         <p className="eyebrow">{context}</p>
         <h3>{title}</h3>
@@ -60,7 +65,7 @@ function CaseStudy({ study }) {
         {metrics && (
           <dl className="case-metrics">
             {metrics.map(({ value, label }) => (
-              <div className="metric" key={label}><dt>{label}</dt><dd>{value}%</dd></div>
+              <div className="metric" key={label}><dt>{label}</dt><ScoreValue value={value} suffix="%" /></div>
             ))}
           </dl>
         )}
@@ -122,7 +127,7 @@ export default function Home({ projects, fromGithub }) {
             {caseStudies.map((study) => <CaseStudy key={study.previewKey} study={study} />)}
           </div>
           <div className="actions work-actions">
-            <a className="button button-primary" href={'mailto:' + EMAIL}>Discuss your project <span aria-hidden="true">↗</span></a>
+            <a className="button button-primary" href={inquiryLink}>Discuss your project <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="#more-work">Explore more projects <span aria-hidden="true">↓</span></a>
           </div>
         </section>
@@ -219,9 +224,9 @@ export default function Home({ projects, fromGithub }) {
             <div className="contact-panel">
               <h2 id="contact-title">Let’s talk about your project.</h2>
               <p>Tell me what you want to build, where you could use help, and when you’d like to launch.</p>
-              <a className="button button-primary" href={'mailto:' + EMAIL}>Email me about your project <span aria-hidden="true">↗</span></a>
+              <a className="button button-primary" href={inquiryLink}>Email me about your project <span aria-hidden="true">↗</span></a>
               <div className="actions">
-                <a className="text-link" href={'mailto:' + EMAIL}>{EMAIL}</a>
+                <a className="text-link" href={inquiryLink}>{EMAIL}</a>
                 <ExternalLink href={LINKEDIN}>LinkedIn</ExternalLink>
                 {github && <ExternalLink href={github}>GitHub</ExternalLink>}
               </div>
