@@ -3,15 +3,58 @@ export const GITHUB_USERNAME = "007Anmol"; // projects load from github.com/007A
 export const LINKEDIN = "https://www.linkedin.com/in/anmoldthakur";
 export const EMAIL = "anmolthakur0730@gmail.com";
 
-// Keys are exact GitHub repository names.
+// Keys are exact GitHub repository names or featured case study preview keys.
 // A file in public/previews is served from /previews.
 // "HF-Insights": { src: "/previews/hf-insights.mp4", poster: "/previews/hf-insights.jpg", captions: "/previews/hf-insights.vtt" },
 // "ETH_Online_2026": { youtube: "https://youtu.be/VIDEO_ID" },
+// "insurance-advisor": { src: "/previews/insurance-advisor.mp4" },
+// "arcon-deployment-automation": { src: "/previews/arcon-automation.mp4" },
 export const projectPreviews = {};
 
 export function getProjectPreview(key) {
   return Object.hasOwn(projectPreviews, key) ? projectPreviews[key] : null;
 }
+
+export const caseStudies = [
+  {
+    previewKey: "insurance-advisor",
+    accent: "blue",
+    context: "Document-grounded AI · ICICI Life Insurance",
+    title: "Insurance Advisor AI",
+    problem: "Answer insurance questions using policy documents and bring policy comparisons and premium calculations into the same conversation.",
+    contribution: "I built the retrieval pipeline from PDF ingestion through semantic search and connected it to a React interface and FastAPI backend. I added MCP tools for premium calculations, policy comparison, and document analysis.",
+    result: "The advisor answers questions using the retrieved policy documents and runs calculations and comparisons in the same chat.",
+    tags: ["AWS Bedrock", "LangGraph", "OpenSearch", "FastAPI", "React"],
+  },
+  {
+    previewKey: "HF-Insights",
+    accent: "teal",
+    repository: "HF-Insights",
+    context: "Freelance mobile app",
+    title: "HF Insights",
+    problem: "Make technical language in radiology reports easier to understand on a phone.",
+    contribution: "I owned the React Native app, Node.js and Supabase integrations, and deployment. I added multilingual explanations and integrated Gemini with a GPT-4o fallback.",
+    result: "Users can upload an X-ray or report and read a plain-language explanation in a supported language.",
+    tags: ["React Native", "Node.js", "Supabase", "Gemini"],
+    testimonial: {
+      name: "Yash Khatwani",
+      excerpt: "He handled the end-to-end development, including frontend, backend integrations, and deployment, with a high level of professionalism and clarity.",
+    },
+  },
+  {
+    previewKey: "arcon-deployment-automation",
+    accent: "violet",
+    context: "DevOps automation · ARCON",
+    title: "Deployment automation",
+    problem: "Cut the time spent running database scripts and deploying Linux UI and API updates.",
+    contribution: "I built Jenkins pipelines for database scripts and automated Linux deployments with Python. I also automated hotfix delivery and routed SQL errors to the developer who committed the change.",
+    tags: ["Jenkins", "Python", "SQL"],
+    metrics: [
+      { value: 50, label: "less time running database scripts" },
+      { value: 37, label: "less time deploying Linux UI and APIs" },
+    ],
+  },
+];
 
 // Paste real LinkedIn recommendations here. The section stays hidden while this is empty.
 // { quote: "Exact text of the recommendation", name: "Their name", role: "Their title, company" }

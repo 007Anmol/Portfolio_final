@@ -6,7 +6,7 @@ import StadiumHero from "./StadiumHero";
 import Timeline from "./Timeline";
 import {
   GITHUB_USERNAME, LINKEDIN, EMAIL, recommendations, services,
-  experience, achievements, certifications, skillGroups,
+  experience, achievements, certifications, skillGroups, caseStudies, getProjectPreview,
 } from "./data";
 
 const github = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : null;
@@ -29,6 +29,53 @@ function SectionHeading({ id, children, action }) {
 
 function ExternalLink({ href, children }) {
   return <a className="text-link" href={href} target="_blank" rel="noreferrer">{children} <span aria-hidden="true">↗</span></a>;
+}
+
+function CaseStudy({ study }) {
+  const { title, context, problem, contribution, result, tags, metrics, repository, testimonial, previewKey } = study;
+  const video = getProjectPreview(previewKey);
+  const source = repository && github ? `${github}/${repository}` : null;
+  const hasRecommendation = testimonial && recommendations.some(({ name }) => name === testimonial.name);
+
+  return (
+    <article className="case-study">
+      <div className="case-study-main">
+        <p className="eyebrow">{context}</p>
+        <h3>{title}</h3>
+        <dl className="case-details">
+          <div><dt>The problem</dt><dd>{problem}</dd></div>
+          <div><dt>What I built</dt><dd>{contribution}</dd></div>
+        </dl>
+        <ul className="tags" aria-label="Technologies">{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+        {(video || source) && (
+          <div className="project-links">
+            {video && <ProjectVideo name={title} video={video} />}
+            {source && <ExternalLink href={source}>Source code</ExternalLink>}
+          </div>
+        )}
+      </div>
+      <div className="case-outcome">
+        <h4 className="eyebrow">Result</h4>
+        {result && <p className="case-result">{result}</p>}
+        {metrics && (
+          <dl className="case-metrics">
+            {metrics.map(({ value, label }) => (
+              <div className="metric" key={label}><dt>{label}</dt><dd>{value}%</dd></div>
+            ))}
+          </dl>
+        )}
+        {hasRecommendation && (
+          <figure className="case-testimonial">
+            <blockquote>“{testimonial.excerpt}”</blockquote>
+            <figcaption>
+              <strong>{testimonial.name}</strong>
+              <a className="text-link" href="#recs">Read the full recommendation <span aria-hidden="true">↓</span></a>
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </article>
+  );
 }
 
 export default function Home({ projects, fromGithub }) {
@@ -69,6 +116,17 @@ export default function Home({ projects, fromGithub }) {
           </div>
         </StadiumHero>
 
+        <section className="section wrap" id="work" aria-labelledby="work-title">
+          <SectionHeading id="work-title">Selected work</SectionHeading>
+          <div className="case-study-list">
+            {caseStudies.map((study) => <CaseStudy key={study.previewKey} study={study} />)}
+          </div>
+          <div className="actions work-actions">
+            <a className="button button-primary" href={'mailto:' + EMAIL}>Discuss your project <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="#more-work">Explore more projects <span aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+
         <section className="section section-band" id="services" aria-labelledby="services-title">
           <div className="wrap">
             <SectionHeading id="services-title">How I can help</SectionHeading>
@@ -78,8 +136,8 @@ export default function Home({ projects, fromGithub }) {
           </div>
         </section>
 
-        <section className="section wrap" id="work" aria-labelledby="work-title">
-          <SectionHeading id="work-title" action={github && <ExternalLink href={github}>GitHub profile</ExternalLink>}>
+        <section className="section wrap" id="more-work" aria-labelledby="more-work-title">
+          <SectionHeading id="more-work-title" action={github && <ExternalLink href={github}>GitHub profile</ExternalLink>}>
             {fromGithub ? "More on GitHub" : "More work"}
           </SectionHeading>
           <div className="project-grid">
