@@ -1,7 +1,9 @@
 import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
+import Timeline from "./Timeline";
 import {
-  GITHUB_USERNAME, LINKEDIN, EMAIL, services, skillGroups,
+  GITHUB_USERNAME, LINKEDIN, EMAIL, recommendations, services,
+  experience, achievements, certifications, skillGroups,
 } from "./data";
 
 const github = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : null;
@@ -10,6 +12,7 @@ const navigation = [
   ["Work", "#work"],
   ["Services", "#services"],
   ["Skills", "#squad"],
+  ["Experience", "#career"],
 ];
 
 function SectionHeading({ id, children, action }) {
@@ -103,6 +106,52 @@ export default function Home({ projects, fromGithub }) {
           <SkillTabs groups={skillGroups} />
         </section>
 
+        <section className="section section-band" id="career" aria-labelledby="career-title">
+          <div className="wrap split">
+            <h2 id="career-title" className="career-title">Experience</h2>
+            <Timeline>
+              {experience.map(({ role, org, when, points }) => (
+                <li className="career-entry" key={`${org}-${role}`}>
+                  <p className="eyebrow career-date">{when}</p>
+                  <h3>{role}</h3>
+                  <p className="career-org">{org}</p>
+                  <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
+                </li>
+              ))}
+            </Timeline>
+          </div>
+        </section>
+
+        {recommendations.length > 0 && (
+          <section className="section wrap split" id="recs" aria-labelledby="recommendations-title">
+            <h2 id="recommendations-title">Recommendations</h2>
+            <div className="recommendations">
+              {recommendations.map(({ name, role, date, url, quote }) => (
+                <figure className="recommendation" key={name}>
+                  <blockquote>{quote.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</blockquote>
+                  <figcaption>
+                    {url ? <ExternalLink href={url}>{name}</ExternalLink> : <strong>{name}</strong>}
+                    <span>{role}{date && ` · ${date}`}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="section section-band" id="achievements" aria-labelledby="achievements-title">
+          <div className="wrap split">
+            <h2 id="achievements-title">Achievements</h2>
+            <div>
+              <ul className="achievement-list">
+                {achievements.map(({ t, d, gold }) => <li key={t}><span>{t}</span><strong className={gold ? "winner" : ""}>{d}</strong></li>)}
+              </ul>
+              <h3 className="certification-heading">Certifications</h3>
+              <ul className="tags">{certifications.map((name) => <li key={name}>{name}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
         <section className="section contact" id="contact" aria-labelledby="contact-title">
           <div className="wrap">
             <div className="contact-panel">
@@ -122,7 +171,7 @@ export default function Home({ projects, fromGithub }) {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <span>© {new Date().getFullYear()} Anmol Thakur</span>
-          <div><a href="#top">Back to top ↑</a></div>
+          <div><a href="#recs" hidden={recommendations.length === 0}>Recommendations</a><a href="#achievements">Achievements</a><a href="#top">Back to top ↑</a></div>
         </div>
       </footer>
     </>
