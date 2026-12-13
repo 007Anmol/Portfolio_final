@@ -1,12 +1,15 @@
+import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
 import {
-  GITHUB_USERNAME, LINKEDIN, EMAIL,
+  GITHUB_USERNAME, LINKEDIN, EMAIL, services, skillGroups,
 } from "./data";
 
 const github = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : null;
 
 const navigation = [
   ["Work", "#work"],
+  ["Services", "#services"],
+  ["Skills", "#squad"],
 ];
 
 function SectionHeading({ id, children, action }) {
@@ -60,6 +63,15 @@ export default function Home({ projects, fromGithub }) {
           </div>
         </StadiumHero>
 
+        <section className="section section-band" id="services" aria-labelledby="services-title">
+          <div className="wrap">
+            <SectionHeading id="services-title">How I can help</SectionHeading>
+            <dl className="service-list">
+              {services.map(({ t, d }) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+
         <section className="section wrap" id="work" aria-labelledby="work-title">
           <SectionHeading id="work-title" action={github && <ExternalLink href={github}>GitHub profile</ExternalLink>}>
             {fromGithub ? "More on GitHub" : "More work"}
@@ -84,6 +96,11 @@ export default function Home({ projects, fromGithub }) {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="section wrap split" id="squad" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <SkillTabs groups={skillGroups} />
         </section>
 
         <section className="section contact" id="contact" aria-labelledby="contact-title">
