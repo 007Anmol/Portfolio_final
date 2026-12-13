@@ -235,6 +235,51 @@ button { font: inherit; }
 .text-link { width: fit-content; color: var(--ice); font-weight: 600; text-underline-offset: 5px; }
 .text-link:hover { text-decoration: underline; }
 
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.project:only-child { grid-column: 1 / -1; }
+.project {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(23px, 3.3vw, 45px);
+  border: 1px solid var(--line);
+  background: linear-gradient(136deg, #101e3c, #0a1223 65%);
+  transition: border-color 180ms ease;
+}
+.project::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 46px;
+  height: 2px;
+  background: #9cbcff;
+}
+.project:focus-within { border-color: #7895c2; }
+@media (hover: hover) and (pointer: fine) {
+  .project:hover { border-color: #7895c2; }
+}
+.project p { color: var(--silver); margin: 10px 0 20px; overflow-wrap: anywhere; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+.tags li { border: 1px solid #34435f; border-radius: 3px; padding: 3px 10px; color: var(--silver); font-size: .9rem; }
+.project .tags { margin-top: auto; }
+.project-links { display: flex; align-items: baseline; gap: 6px 17px; flex-wrap: wrap; margin-top: 19px; font-size: .93rem; }
+.project-links > span { color: var(--silver); }
+@media (min-width: 900px) {
+  .project-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .project { grid-column: span 6; }
+  .project:first-child {
+    grid-column: span 7;
+    min-height: 265px;
+    background: radial-gradient(ellipse at 100% 0%, #224582, transparent 62%), linear-gradient(136deg, #111f3e, #0a1223 65%);
+  }
+  .project:nth-child(2) { grid-column: span 5; }
+  .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 27px clamp(30px, 6vw, 96px); align-items: start; }
 
 .contact { background: linear-gradient(180deg, var(--night), #080e20); }
@@ -274,6 +319,7 @@ button { font: inherit; }
   .stadium-flare { --flare-opacity: .65; opacity: var(--flare-opacity); }
   .hero h1 { font-size: clamp(4.35rem, 16vw, 6.5rem); margin-bottom: 19px; }
   .hero-meta { font-size: .67rem; letter-spacing: .08em; }
+  .project-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

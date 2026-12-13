@@ -6,13 +6,23 @@ import {
 const github = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : null;
 
 const navigation = [
+  ["Work", "#work"],
 ];
+
+function SectionHeading({ id, children, action }) {
+  return (
+    <div className="section-heading">
+      <h2 id={id}>{children}</h2>
+      {action}
+    </div>
+  );
+}
 
 function ExternalLink({ href, children }) {
   return <a className="text-link" href={href} target="_blank" rel="noreferrer">{children} <span aria-hidden="true">↗</span></a>;
 }
 
-export default function Home() {
+export default function Home({ projects, fromGithub }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -40,6 +50,7 @@ export default function Home() {
               </p>
               <div className="actions">
                 <a className="button button-primary" href="#contact">Discuss your project</a>
+                <a className="button button-outline" href="#work">See what I’ve built <span aria-hidden="true">↓</span></a>
               </div>
             </div>
             <div className="hero-meta">
@@ -48,6 +59,32 @@ export default function Home() {
             </div>
           </div>
         </StadiumHero>
+
+        <section className="section wrap" id="work" aria-labelledby="work-title">
+          <SectionHeading id="work-title" action={github && <ExternalLink href={github}>GitHub profile</ExternalLink>}>
+            {fromGithub ? "More on GitHub" : "More work"}
+          </SectionHeading>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="project" key={project.url || project.name}>
+                <h3>{project.name}</h3>
+                <p>{project.blurb}</p>
+                {project.tags.length > 0 && (
+                  <ul className="tags" aria-label="Technologies">
+                    {[...new Set(project.tags)].map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                )}
+                {(project.url || project.live) && (
+                  <div className="project-links">
+                    {project.url && <ExternalLink href={project.url}>Source code</ExternalLink>}
+                    {project.live && <ExternalLink href={project.live}>Live site</ExternalLink>}
+                    {project.stars > 0 && <span>{project.stars} GitHub {project.stars === 1 ? "star" : "stars"}</span>}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className="section contact" id="contact" aria-labelledby="contact-title">
           <div className="wrap">
