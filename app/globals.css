@@ -199,6 +199,12 @@ button { font: inherit; }
   color: #0a1530;
   box-shadow: 0 4px 19px #769dff45, inset 0 1px #fff;
 }
+.button-primary:is(:hover, :focus-visible),
+.magnetic-link:is(:hover, :focus-visible) .button {
+  box-shadow: 0 5px 27px #8aabff7a, inset 0 1px #fff;
+}
+.magnetic-link { display: inline-flex; max-width: 100%; border-radius: 6px; }
+.magnetic-link .button { pointer-events: none; }
 .button-outline { background: linear-gradient(135deg, #1a2d4bbb, #081227c9); border-color: #7087af; }
 .button-outline:is(:hover, :focus-visible) { border-color: #c3daff; box-shadow: inset 0 0 20px #648fff36; }
 .hero-meta {
@@ -259,8 +265,17 @@ button { font: inherit; }
   background: #9cbcff;
 }
 .project:focus-within { border-color: #7895c2; }
+.project-spotlight {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
 @media (hover: hover) and (pointer: fine) {
   .project:hover { border-color: #7895c2; }
+  .project:hover .project-spotlight { opacity: 1; }
 }
 .project h3, .career-entry h3 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
 .project p { color: var(--silver); margin: 10px 0 20px; overflow-wrap: anywhere; }
@@ -438,5 +453,7 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .project, .site-header nav a::after, .skill-tab-indicator { transition: none; }
+  .project-spotlight, .career-beam { display: none; }
   .hero-copy, .stadium-star, .stadium-flare { animation: none; }
+  .stadium-photo, .magnetic-link .button { transform: none !important; }
 }

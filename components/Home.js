@@ -1,3 +1,5 @@
+import CardSpotlight from "./CardSpotlight";
+import MagneticLink from "./MagneticLink";
 import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
 import Timeline from "./Timeline";
@@ -55,7 +57,7 @@ export default function Home({ projects, fromGithub }) {
                 I build AI assistants that answer from your documents and ship them as web or mobile apps.
               </p>
               <div className="actions">
-                <a className="button button-primary" href="#contact">Discuss your project</a>
+                <MagneticLink href="#contact">Discuss your project</MagneticLink>
                 <a className="button button-outline" href="#work">See what I’ve built <span aria-hidden="true">↓</span></a>
               </div>
             </div>
@@ -81,7 +83,7 @@ export default function Home({ projects, fromGithub }) {
           </SectionHeading>
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project" key={project.url || project.name}>
+              <CardSpotlight key={project.url || project.name}>
                 <h3>{project.name}</h3>
                 <p>{project.blurb}</p>
                 {project.tags.length > 0 && (
@@ -96,7 +98,7 @@ export default function Home({ projects, fromGithub }) {
                     {project.stars > 0 && <span>{project.stars} GitHub {project.stars === 1 ? "star" : "stars"}</span>}
                   </div>
                 )}
-              </article>
+              </CardSpotlight>
             ))}
           </div>
         </section>
