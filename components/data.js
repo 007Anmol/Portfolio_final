@@ -3,6 +3,16 @@ export const GITHUB_USERNAME = "007Anmol"; // projects load from github.com/007A
 export const LINKEDIN = "https://www.linkedin.com/in/anmoldthakur";
 export const EMAIL = "anmolthakur0730@gmail.com";
 
+// Keys are exact GitHub repository names.
+// A file in public/previews is served from /previews.
+// "HF-Insights": { src: "/previews/hf-insights.mp4", poster: "/previews/hf-insights.jpg", captions: "/previews/hf-insights.vtt" },
+// "ETH_Online_2026": { youtube: "https://youtu.be/VIDEO_ID" },
+export const projectPreviews = {};
+
+export function getProjectPreview(key) {
+  return Object.hasOwn(projectPreviews, key) ? projectPreviews[key] : null;
+}
+
 // Paste real LinkedIn recommendations here. The section stays hidden while this is empty.
 // { quote: "Exact text of the recommendation", name: "Their name", role: "Their title, company" }
 export const recommendations = [

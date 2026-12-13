@@ -1,5 +1,6 @@
 import CardSpotlight from "./CardSpotlight";
 import MagneticLink from "./MagneticLink";
+import ProjectVideo from "./ProjectVideo";
 import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
 import Timeline from "./Timeline";
@@ -91,8 +92,9 @@ export default function Home({ projects, fromGithub }) {
                     {[...new Set(project.tags)].map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
                 )}
-                {(project.url || project.live) && (
+                {(project.url || project.live || project.video) && (
                   <div className="project-links">
+                    {project.video && <ProjectVideo name={project.name} video={project.video} />}
                     {project.url && <ExternalLink href={project.url}>Source code</ExternalLink>}
                     {project.live && <ExternalLink href={project.live}>Live site</ExternalLink>}
                     {project.stars > 0 && <span>{project.stars} GitHub {project.stars === 1 ? "star" : "stars"}</span>}

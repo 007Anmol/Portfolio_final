@@ -1,5 +1,5 @@
 import Home from "../components/Home";
-import { GITHUB_USERNAME, fallbackProjects } from "../components/data";
+import { GITHUB_USERNAME, fallbackProjects, getProjectPreview } from "../components/data";
 
 async function getProjects() {
   if (!GITHUB_USERNAME) return { projects: fallbackProjects, live: false };
@@ -11,6 +11,7 @@ async function getProjects() {
     const projects = repos.slice(0, 6).map((r) => ({
       name: r.name.replace(/[-_]/g, " "), blurb: r.description || "Open source project on GitHub.",
       tags: [r.language, ...(r.topics || []).slice(0, 3)].filter(Boolean), url: r.html_url, live: r.homepage || null, stars: r.stargazers_count,
+      video: getProjectPreview(r.name),
     }));
     return projects.length ? { projects, live: true } : { projects: fallbackProjects, live: false };
   } catch {
