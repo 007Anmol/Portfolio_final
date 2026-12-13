@@ -1,3 +1,4 @@
+import StadiumHero from "./StadiumHero";
 import {
   GITHUB_USERNAME, LINKEDIN, EMAIL,
 } from "./data";
@@ -29,7 +30,7 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section className="hero" id="top" aria-labelledby="hero-title">
+        <StadiumHero>
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <p className="eyebrow hero-role">AI &amp; full-stack engineer</p>
@@ -46,7 +47,7 @@ export default function Home() {
               <span>Mumbai, India</span>
             </div>
           </div>
-        </section>
+        </StadiumHero>
 
         <section className="section contact" id="contact" aria-labelledby="contact-title">
           <div className="wrap">

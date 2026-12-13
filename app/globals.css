@@ -96,6 +96,45 @@ button { font: inherit; }
   inset: 0;
   pointer-events: none;
 }
+.stadium-photo {
+  position: absolute;
+  inset: -16px;
+  background: url("/stadium-night.jpg") 62% 49% / cover no-repeat;
+  filter: saturate(.88);
+}
+.stadium-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--night) 0%, #050915a6 13%, #05091544 28%, transparent 56%),
+    linear-gradient(90deg, #050915 0%, #050915c9 23%, #05091541 56%, transparent 75%);
+}
+.stadium-star {
+  position: absolute;
+  top: 3%;
+  right: 10%;
+  width: clamp(280px, 35vw, 565px);
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #93abff21 7%, #d8eaffd1 42%, #7878ed45 62%, #6681ff05 82%);
+  clip-path: polygon(evenodd, 50% 0%, 62% 34%, 98% 36%, 70% 59%, 79% 94%, 50% 73%, 21% 94%, 30% 59%, 2% 36%, 38% 34%, 50% 0%, 50% 4%, 39% 35%, 6% 37%, 31.5% 58.5%, 23% 91%, 50% 71%, 77% 91%, 68.5% 58.5%, 94% 37%, 61% 35%, 50% 4%);
+  animation: stadium-star-in 1100ms cubic-bezier(.2,.7,.2,1) both;
+}
+.stadium-flare {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 76% 26%, #4b8bff38, transparent 33%);
+  mix-blend-mode: screen;
+  animation: floodlights-in 1000ms ease-out both;
+}
+@keyframes stadium-star-in {
+  from { opacity: 0; transform: translateY(25px) scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes floodlights-in {
+  from { opacity: .2; }
+  to { opacity: var(--flare-opacity, 1); }
+}
 .hero-inner {
   min-height: clamp(565px, 54vw, 770px);
   display: flex;
@@ -229,10 +268,15 @@ button { font: inherit; }
   .brand-mark { flex: none; width: 28px; }
   .header-contact { gap: 8px; padding-inline: 10px; font-size: .85rem; }
   .hero-inner { min-height: 520px; padding-block: 64px 87px; }
+  .stadium-photo { background-position: 66% center; transform: none !important; }
+  .stadium-star { right: -8%; top: 8%; width: min(65vw, 310px); }
+  .stadium-shade { background: linear-gradient(0deg, var(--night), #05091560 29%, transparent 65%), linear-gradient(90deg, #050915df, #05091550); }
+  .stadium-flare { --flare-opacity: .65; opacity: var(--flare-opacity); }
   .hero h1 { font-size: clamp(4.35rem, 16vw, 6.5rem); margin-bottom: 19px; }
   .hero-meta { font-size: .67rem; letter-spacing: .08em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero-copy, .stadium-star, .stadium-flare { animation: none; }
 }
