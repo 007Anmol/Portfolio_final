@@ -1,8 +1,10 @@
+import AnimatedContent from "./AnimatedContent";
 import CardSpotlight from "./CardSpotlight";
 import MagneticLink from "./MagneticLink";
 import ProjectVideo from "./ProjectVideo";
 import ScoreValue from "./ScoreValue";
 import ServiceGrid from "./ServiceGrid";
+import ShinyText from "./ShinyText";
 import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
 import Timeline from "./Timeline";
@@ -44,7 +46,7 @@ function CaseStudy({ study }) {
   const hasRecommendation = testimonial && recommendations.some(({ name }) => name === testimonial.name);
 
   return (
-    <article className="case-study" data-accent={accent}>
+    <AnimatedContent className="case-study" data-accent={accent}>
       <div className="case-study-main">
         <p className="eyebrow">{context}</p>
         <h3>{title}</h3>
@@ -80,7 +82,7 @@ function CaseStudy({ study }) {
           </figure>
         )}
       </div>
-    </article>
+    </AnimatedContent>
   );
 }
 
@@ -106,7 +108,7 @@ export default function Home({ projects, fromGithub }) {
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <p className="eyebrow hero-role">AI &amp; full-stack engineer</p>
-              <h1 id="hero-title">Anmol <span>Thakur</span></h1>
+              <h1 id="hero-title">Anmol <ShinyText>Thakur</ShinyText></h1>
               <p className="hero-description">
                 I build AI assistants that answer from your documents and ship them as web or mobile apps.
               </p>

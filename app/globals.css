@@ -171,13 +171,30 @@ button { font: inherit; }
   line-height: .81;
   text-transform: uppercase;
 }
-.hero h1 span {
+.shiny-text {
   display: block;
   color: #c6d5f7;
   background: linear-gradient(164deg, #f5f8ff 10%, #c7d8f8 51%, #7b9fdc 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
   width: fit-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shiny-text {
+    background-image:
+      linear-gradient(110deg, transparent 42%, #f6fbff 50%, transparent 58%),
+      linear-gradient(164deg, #f5f8ff 10%, #c7d8f8 51%, #7b9fdc 100%);
+    background-size: 250% 100%, 100% 100%;
+    background-position: 100% center, center;
+    animation: text-shine 1250ms 550ms ease-out both;
+  }
+}
+@keyframes text-shine {
+  from { background-position: 100% center, center; }
+  to { background-position: 0% center, center; }
+}
+@media (forced-colors: active) {
+  .shiny-text { -webkit-text-fill-color: currentColor; }
 }
 .hero-description { max-width: 31rem; color: #d6e0f4; font-size: clamp(1.07rem, 1.6vw, 1.27rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
@@ -586,6 +603,7 @@ body:has(.project-video-dialog[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   .button, .project, .site-header nav a::after, .skill-tab-indicator { transition: none; }
   .project-spotlight, .career-beam, .service-card::after { display: none; }
+  .case-study { transform: none !important; }
   .hero-copy, .stadium-star, .stadium-flare { animation: none; }
   .stadium-photo, .magnetic-link .button { transform: none !important; }
 }
