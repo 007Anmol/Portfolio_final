@@ -2,6 +2,7 @@ import CardSpotlight from "./CardSpotlight";
 import MagneticLink from "./MagneticLink";
 import ProjectVideo from "./ProjectVideo";
 import ScoreValue from "./ScoreValue";
+import ServiceGrid from "./ServiceGrid";
 import SkillTabs from "./SkillTabs";
 import StadiumHero from "./StadiumHero";
 import Timeline from "./Timeline";
@@ -135,9 +136,7 @@ export default function Home({ projects, fromGithub }) {
         <section className="section section-band" id="services" aria-labelledby="services-title">
           <div className="wrap">
             <SectionHeading id="services-title">How I can help</SectionHeading>
-            <dl className="service-list">
-              {services.map(({ t, d }) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
-            </dl>
+            <ServiceGrid services={services} />
           </div>
         </section>
 
